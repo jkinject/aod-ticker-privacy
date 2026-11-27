@@ -19,7 +19,7 @@
 <p>앱은 다음 정보를 <strong>사용자의 기기 내에만</strong> 저장합니다. 이 데이터는 외부로 전송되지 않습니다.</p>
 <ul>
 <li><strong>관심 종목 목록</strong>: 사용자가 추가한 암호화폐 종목(예: BTC/KRW, ETH/USDT)</li>
-<li><strong>거래소 선택</strong>: 업비트 또는 바이낸스 중 선택한 거래소</li>
+<li><strong>거래소 선택</strong>: 종목마다 고른 거래소(업비트, 빗썸, 바이낸스, 코인베이스(Coinbase), 크라켄(Kraken), OKX, 바이비트(Bybit) 중)</li>
 <li><strong>갱신 주기 설정</strong>: 1분, 5분, 또는 15분 중 선택한 값</li>
 <li><strong>최근 시세 정보</strong>: 각 종목의 가장 최근 가격, 등락률, 갱신 시각</li>
 <li><strong>위젯 설정</strong>: 홈 화면/잠금화면 위젯 개수 및 종목별 배치</li>
@@ -52,7 +52,7 @@
 <p>---</p>
 <h2>4. 외부 API 호출 및 IP 주소 전달</h2>
 <h3>4.1 언제 외부로 데이터가 나가나요?</h3>
-<p>앱은 시세 정보를 조회할 때만 다음 서버에 <strong>요청을 전송</strong>합니다. 이 과정에서 <strong>기기의 IP 주소</strong>가 각 서버의 로그에 기록될 수 있습니다.</p>
+<p>앱은 시세 정보를 조회할 때만 다음 서버에 <strong>요청을 전송</strong>합니다. 이 과정에서 <strong>기기의 IP 주소</strong>가 각 서버의 로그에 기록될 수 있습니다. 종목을 검색할 때는 각 거래소의 공개 종목 목록도 함께 받아 옵니다. 앱은 사용자가 관심 종목에 등록한 거래소에만 시세를 요청합니다.</p>
 <h3>4.2 Upbit (업비트) API</h3>
 <p><strong>서비스:</strong> 한국 암호화폐 거래소 시세 조회</p>
 <p><strong>요청 내용:</strong></p>
@@ -68,7 +68,22 @@
 </ul>
 <p><strong>IP 주소 전달:</strong> 예 (업비트 서버 로그에 기록될 수 있음)</p>
 <p><strong>Upbit 개인정보 정책:</strong> <a href="https://upbit.com/">https://upbit.com/</a> 참고</p>
-<h3>4.3 Binance (바이낸스) API</h3>
+<h3>4.3 Bithumb (빗썸) API</h3>
+<p><strong>서비스:</strong> 한국 암호화폐 거래소 시세 조회</p>
+<p><strong>요청 내용:</strong></p>
+<ul>
+<li>종목 마켓 코드 (예: KRW-BTC, KRW-ETH)</li>
+</ul>
+<p><strong>요청 대상:</strong> <a href="https://api.bithumb.com">https://api.bithumb.com</a></p>
+<p><strong>응답 정보:</strong></p>
+<ul>
+<li>현재 가격</li>
+<li>등락률</li>
+<li>거래 시간</li>
+</ul>
+<p><strong>IP 주소 전달:</strong> 예 (빗썸 서버 로그에 기록될 수 있음)</p>
+<p><strong>Bithumb 개인정보 정책:</strong> <a href="https://www.bithumb.com/">https://www.bithumb.com/</a> 참고</p>
+<h3>4.4 Binance (바이낸스) API</h3>
 <p><strong>서비스:</strong> 글로벌 암호화폐 거래소 시세 조회</p>
 <p><strong>요청 내용:</strong></p>
 <ul>
@@ -77,13 +92,73 @@
 <p><strong>요청 대상:</strong> <a href="https://api.binance.com">https://api.binance.com</a></p>
 <p><strong>응답 정보:</strong></p>
 <ul>
-<li>현재 가격 (USDT 기준)</li>
+<li>현재 가격</li>
 <li>등락률</li>
 <li>거래 시간</li>
 </ul>
 <p><strong>IP 주소 전달:</strong> 예 (바이낸스 서버 로그에 기록될 수 있음)</p>
 <p><strong>Binance 개인정보 정책:</strong> <a href="https://www.binance.com/en/privacy">https://www.binance.com/en/privacy</a> 참고</p>
-<h3>4.4 CoinCap CDN (로고 이미지)</h3>
+<h3>4.5 Coinbase (코인베이스) API</h3>
+<p><strong>서비스:</strong> 미국 암호화폐 거래소 시세 조회</p>
+<p><strong>요청 내용:</strong></p>
+<ul>
+<li>종목 코드 (예: BTC-USD, ETH-EUR)</li>
+</ul>
+<p><strong>요청 대상:</strong> <a href="https://api.exchange.coinbase.com">https://api.exchange.coinbase.com</a></p>
+<p><strong>응답 정보:</strong></p>
+<ul>
+<li>현재 가격</li>
+<li>등락률</li>
+<li>거래 시간</li>
+</ul>
+<p><strong>IP 주소 전달:</strong> 예 (코인베이스 서버 로그에 기록될 수 있음)</p>
+<p><strong>Coinbase 개인정보 정책:</strong> <a href="https://www.coinbase.com/">https://www.coinbase.com/</a> 참고</p>
+<h3>4.6 Kraken (크라켄) API</h3>
+<p><strong>서비스:</strong> 미국 암호화폐 거래소 시세 조회</p>
+<p><strong>요청 내용:</strong></p>
+<ul>
+<li>종목 페어 코드 (예: XXBTZUSD, XETHZEUR)</li>
+</ul>
+<p><strong>요청 대상:</strong> <a href="https://api.kraken.com">https://api.kraken.com</a></p>
+<p><strong>응답 정보:</strong></p>
+<ul>
+<li>현재 가격</li>
+<li>등락률</li>
+<li>거래 시간</li>
+</ul>
+<p><strong>IP 주소 전달:</strong> 예 (크라켄 서버 로그에 기록될 수 있음)</p>
+<p><strong>Kraken 개인정보 정책:</strong> <a href="https://www.kraken.com/">https://www.kraken.com/</a> 참고</p>
+<h3>4.7 OKX API</h3>
+<p><strong>서비스:</strong> 글로벌 암호화폐 거래소 시세 조회</p>
+<p><strong>요청 내용:</strong></p>
+<ul>
+<li>종목 코드 (예: BTC-USDT, ETH-USDT)</li>
+</ul>
+<p><strong>요청 대상:</strong> <a href="https://www.okx.com">https://www.okx.com</a></p>
+<p><strong>응답 정보:</strong></p>
+<ul>
+<li>현재 가격</li>
+<li>등락률</li>
+<li>거래 시간</li>
+</ul>
+<p><strong>IP 주소 전달:</strong> 예 (OKX 서버 로그에 기록될 수 있음)</p>
+<p><strong>OKX 개인정보 정책:</strong> <a href="https://www.okx.com/">https://www.okx.com/</a> 참고</p>
+<h3>4.8 Bybit (바이비트) API</h3>
+<p><strong>서비스:</strong> 글로벌 암호화폐 거래소 시세 조회</p>
+<p><strong>요청 내용:</strong></p>
+<ul>
+<li>종목 코드 (예: BTCUSDT, ETHUSDT)</li>
+</ul>
+<p><strong>요청 대상:</strong> <a href="https://api.bybit.com">https://api.bybit.com</a></p>
+<p><strong>응답 정보:</strong></p>
+<ul>
+<li>현재 가격</li>
+<li>등락률</li>
+<li>거래 시간</li>
+</ul>
+<p><strong>IP 주소 전달:</strong> 예 (바이비트 서버 로그에 기록될 수 있음)</p>
+<p><strong>Bybit 개인정보 정책:</strong> <a href="https://www.bybit.com/">https://www.bybit.com/</a> 참고</p>
+<h3>4.9 CoinCap CDN (로고 이미지)</h3>
 <p><strong>서비스:</strong> 암호화폐 코인 로고 이미지 조회</p>
 <p><strong>요청 내용:</strong></p>
 <ul>
@@ -96,17 +171,17 @@
 </ul>
 <p><strong>IP 주소 전달:</strong> 예 (CoinCap 서버 로그에 기록될 수 있음)</p>
 <p><strong>CoinCap 서비스:</strong> ShapeShift의 무료 데이터 서비스</p>
-<h3>4.5 기타 정보</h3>
+<h3>4.10 기타 정보</h3>
 <ul>
 <li>위 요청에는 <strong>사용자 개인정보(이름, 이메일 등)가 포함되지 않습니다</strong>.</li>
 <li>IP 주소 이외의 장치 고유 식별자는 전송되지 않습니다.</li>
-<li>업비트, 바이낸스, CoinCap의 개인정보 정책 및 로그 보관 정책은 각 서비스의 공식 페이지를 참고하세요.</li>
+<li>각 거래소(업비트, 빗썸, 바이낸스, 코인베이스(Coinbase), 크라켄(Kraken), OKX, 바이비트(Bybit))와 CoinCap의 개인정보 정책 및 로그 보관 정책은 각 서비스의 공식 페이지를 참고하세요.</li>
 </ul>
 <p>---</p>
 <h2>5. 권한 설명</h2>
 <p>앱이 요청하는 각 안드로이드 권한의 사용 목적:</p>
 <h3>5.1 INTERNET (인터넷 접근)</h3>
-<p><strong>용도:</strong> 업비트, 바이낸스, CoinCap 서버와 통신하여 암호화폐 시세 정보를 조회합니다.</p>
+<p><strong>용도:</strong> 각 거래소(업비트, 빗썸, 바이낸스, 코인베이스(Coinbase), 크라켄(Kraken), OKX, 바이비트(Bybit))와 CoinCap 서버와 통신하여 암호화폐 시세 정보를 조회합니다.</p>
 <p><strong>필수성:</strong> 예</p>
 <h3>5.2 ACCESS_NETWORK_STATE (네트워크 상태 확인)</h3>
 <p><strong>용도:</strong> 현재 네트워크 연결 상태(Wi-Fi, 모바일 데이터)를 확인하여 시세 조회 가능 여부를 판단합니다.</p>
@@ -152,6 +227,16 @@
 <p>---</p>
 <h2>8. 제3자 서비스 및 링크</h2>
 <p>이 앱은 다음 제3자 서비스와 통신합니다.</p>
+<ul>
+<li>Upbit API: 암호화폐 시세 조회 (<a href="https://upbit.com">https://upbit.com</a>)</li>
+<li>Bithumb API: 암호화폐 시세 조회 (<a href="https://www.bithumb.com">https://www.bithumb.com</a>)</li>
+<li>Binance API: 암호화폐 시세 조회 (<a href="https://www.binance.com">https://www.binance.com</a>)</li>
+<li>Coinbase Exchange API: 암호화폐 시세 조회 (<a href="https://www.coinbase.com">https://www.coinbase.com</a>)</li>
+<li>Kraken API: 암호화폐 시세 조회 (<a href="https://www.kraken.com">https://www.kraken.com</a>)</li>
+<li>OKX API: 암호화폐 시세 조회 (<a href="https://www.okx.com">https://www.okx.com</a>)</li>
+<li>Bybit API: 암호화폐 시세 조회 (<a href="https://www.bybit.com">https://www.bybit.com</a>)</li>
+<li>CoinCap CDN: 코인 로고 이미지 (<a href="https://coincap.io">https://coincap.io</a>)</li>
+</ul>
 <p>각 서비스의 개인정보 정책은 해당 웹사이트를 방문하여 확인하세요.</p>
 <p>---</p>
 <h2>9. 보안</h2>
@@ -222,9 +307,9 @@
 <p>이 개인정보 처리방침은 대한민국 「개인정보 보호법」의 취지를 반영하여 작성되었습니다. 다만, 앱이 개인정보를 수집하지 않으므로 많은 조항이 해당되지 않습니다.</p>
 <p>---</p>
 <h2>최종 수정 일자</h2>
-<p>2026-09-13</p>
+<p>2026-11-28</p>
 <h2>버전</h2>
-<p>1.0</p>
+<p>1.1</p>
 <p>---</p>
 <p><strong>이 개인정보 처리방침을 읽으셨으면 감사합니다. Crypto AOD 앱을 안전하고 만족스럽게 사용하시길 바랍니다.</strong></p>
 <hr><p style="color:#888;font-size:13px">이 페이지는 <a href="https://github.com/jkinject/aod-ticker-privacy">jkinject/aod-ticker-privacy</a> 저장소에서 관리됩니다.</p></body></html>
